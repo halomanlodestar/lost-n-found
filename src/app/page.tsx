@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { getItems } from "./actions";
 import { ItemCard } from "@/components/ItemCard";
+import { Button } from "@/components/ui/button";
 
 export default async function Home() {
   const { items: lostItems } = await getItems({ type: "LOST" });
@@ -20,18 +21,20 @@ export default async function Home() {
           ones.
         </p>
         <div className="mt-10 flex justify-center gap-4">
-          <Link
-            href="/report/lost"
-            className="px-8 py-3 border border-transparent text-base font-medium rounded-md text-indigo-700 bg-white hover:bg-indigo-50 md:py-4 md:text-lg md:px-10 shadow-sm"
+          <Button
+            asChild
+            size="lg"
+            className="bg-white text-indigo-700 hover:bg-indigo-50"
           >
-            I Lost Something
-          </Link>
-          <Link
-            href="/report/found"
-            className="px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-indigo-500 hover:bg-indigo-600 md:py-4 md:text-lg md:px-10 shadow-sm"
+            <Link href="/report/lost">I Lost Something</Link>
+          </Button>
+          <Button
+            asChild
+            size="lg"
+            className="bg-indigo-500 text-white hover:bg-indigo-600 border-transparent"
           >
-            I Found Something
-          </Link>
+            <Link href="/report/found">I Found Something</Link>
+          </Button>
         </div>
       </div>
 
@@ -41,12 +44,13 @@ export default async function Home() {
           <h2 className="text-2xl font-bold text-gray-900">
             Latest Lost Items
           </h2>
-          <Link
-            href="/items?type=LOST"
-            className="text-indigo-600 hover:text-indigo-500 font-medium"
+          <Button
+            asChild
+            variant="link"
+            className="text-indigo-600 hover:text-indigo-500"
           >
-            View all &rarr;
-          </Link>
+            <Link href="/items?type=LOST">View all &rarr;</Link>
+          </Button>
         </div>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {lostItems?.slice(0, 3).map((item) => (
@@ -66,12 +70,13 @@ export default async function Home() {
           <h2 className="text-2xl font-bold text-gray-900">
             Latest Found Items
           </h2>
-          <Link
-            href="/items?type=FOUND"
-            className="text-indigo-600 hover:text-indigo-500 font-medium"
+          <Button
+            asChild
+            variant="link"
+            className="text-indigo-600 hover:text-indigo-500"
           >
-            View all &rarr;
-          </Link>
+            <Link href="/items?type=FOUND">View all &rarr;</Link>
+          </Button>
         </div>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {foundItems?.slice(0, 3).map((item) => (
