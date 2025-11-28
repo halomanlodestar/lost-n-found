@@ -6,9 +6,23 @@
 
 generator client {
   provider = "prisma-client"
-  output   = "../generated/prisma"
+  output = "../src/generated"
 }
 
 datasource db {
   provider = "postgresql"
+}
+
+model Item {
+  id            String   @id @default(cuid())
+  type          String   // "LOST" or "FOUND"
+  title         String
+  description   String?
+  category      String
+  location      String
+  date          DateTime
+  imageUrl      String?
+  contactName   String?
+  contactEmail  String?
+  createdAt     DateTime @default(now())
 }
