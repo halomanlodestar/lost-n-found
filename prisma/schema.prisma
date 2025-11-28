@@ -23,6 +23,6 @@ model Item {
   date          DateTime
   imageUrl      String?
   contactName   String?
-  contactEmail  String?
+  contactNumber String?
   createdAt     DateTime @default(now())
 }

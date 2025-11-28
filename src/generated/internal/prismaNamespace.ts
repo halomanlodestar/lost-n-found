@@ -527,7 +527,7 @@ export const ItemScalarFieldEnum = {
   date: 'date',
   imageUrl: 'imageUrl',
   contactName: 'contactName',
-  contactEmail: 'contactEmail',
+  contactNumber: 'contactNumber',
   createdAt: 'createdAt'
 } as const
 

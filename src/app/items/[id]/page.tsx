@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getItem } from "../../actions";
-import { MapPin, Calendar, Tag, Mail, User, ArrowLeft } from "lucide-react";
+import { MapPin, Calendar, Tag, Phone, User, ArrowLeft } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -101,22 +101,22 @@ export default async function ItemDetailPage({
                     <dd className="mt-1 text-sm">{item.contactName}</dd>
                   </div>
                 )}
-                {item.contactEmail && (
+                {item.contactNumber && (
                   <div className="sm:col-span-1">
                     <dt className="text-sm font-medium text-muted-foreground flex items-center gap-1">
-                      <Mail className="h-4 w-4" /> Email
+                      <Phone className="h-4 w-4" /> Phone Number
                     </dt>
                     <dd className="mt-1 text-sm">
                       <a
-                        href={`mailto:${item.contactEmail}`}
+                        href={`tel:${item.contactNumber}`}
                         className="text-primary hover:underline"
                       >
-                        {item.contactEmail}
+                        {item.contactNumber}
                       </a>
                     </dd>
                   </div>
                 )}
-                {!item.contactName && !item.contactEmail && (
+                {!item.contactName && !item.contactNumber && (
                   <div className="sm:col-span-2">
                     <p className="text-sm text-muted-foreground italic">
                       No contact information provided.

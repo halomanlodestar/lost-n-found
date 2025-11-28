@@ -34,7 +34,7 @@ export type ItemMinAggregateOutputType = {
   date: Date | null
   imageUrl: string | null
   contactName: string | null
-  contactEmail: string | null
+  contactNumber: string | null
   createdAt: Date | null
 }
 
@@ -48,7 +48,7 @@ export type ItemMaxAggregateOutputType = {
   date: Date | null
   imageUrl: string | null
   contactName: string | null
-  contactEmail: string | null
+  contactNumber: string | null
   createdAt: Date | null
 }
 
@@ -62,7 +62,7 @@ export type ItemCountAggregateOutputType = {
   date: number
   imageUrl: number
   contactName: number
-  contactEmail: number
+  contactNumber: number
   createdAt: number
   _all: number
 }
@@ -78,7 +78,7 @@ export type ItemMinAggregateInputType = {
   date?: true
   imageUrl?: true
   contactName?: true
-  contactEmail?: true
+  contactNumber?: true
   createdAt?: true
 }
 
@@ -92,7 +92,7 @@ export type ItemMaxAggregateInputType = {
   date?: true
   imageUrl?: true
   contactName?: true
-  contactEmail?: true
+  contactNumber?: true
   createdAt?: true
 }
 
@@ -106,7 +106,7 @@ export type ItemCountAggregateInputType = {
   date?: true
   imageUrl?: true
   contactName?: true
-  contactEmail?: true
+  contactNumber?: true
   createdAt?: true
   _all?: true
 }
@@ -193,7 +193,7 @@ export type ItemGroupByOutputType = {
   date: Date
   imageUrl: string | null
   contactName: string | null
-  contactEmail: string | null
+  contactNumber: string | null
   createdAt: Date
   _count: ItemCountAggregateOutputType | null
   _min: ItemMinAggregateOutputType | null
@@ -228,7 +228,7 @@ export type ItemWhereInput = {
   date?: Prisma.DateTimeFilter<"Item"> | Date | string
   imageUrl?: Prisma.StringNullableFilter<"Item"> | string | null
   contactName?: Prisma.StringNullableFilter<"Item"> | string | null
-  contactEmail?: Prisma.StringNullableFilter<"Item"> | string | null
+  contactNumber?: Prisma.StringNullableFilter<"Item"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Item"> | Date | string
 }
 
@@ -242,7 +242,7 @@ export type ItemOrderByWithRelationInput = {
   date?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   contactName?: Prisma.SortOrderInput | Prisma.SortOrder
-  contactEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  contactNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -259,7 +259,7 @@ export type ItemWhereUniqueInput = Prisma.AtLeast<{
   date?: Prisma.DateTimeFilter<"Item"> | Date | string
   imageUrl?: Prisma.StringNullableFilter<"Item"> | string | null
   contactName?: Prisma.StringNullableFilter<"Item"> | string | null
-  contactEmail?: Prisma.StringNullableFilter<"Item"> | string | null
+  contactNumber?: Prisma.StringNullableFilter<"Item"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Item"> | Date | string
 }, "id">
 
@@ -273,7 +273,7 @@ export type ItemOrderByWithAggregationInput = {
   date?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   contactName?: Prisma.SortOrderInput | Prisma.SortOrder
-  contactEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  contactNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.ItemCountOrderByAggregateInput
   _max?: Prisma.ItemMaxOrderByAggregateInput
@@ -293,7 +293,7 @@ export type ItemScalarWhereWithAggregatesInput = {
   date?: Prisma.DateTimeWithAggregatesFilter<"Item"> | Date | string
   imageUrl?: Prisma.StringNullableWithAggregatesFilter<"Item"> | string | null
   contactName?: Prisma.StringNullableWithAggregatesFilter<"Item"> | string | null
-  contactEmail?: Prisma.StringNullableWithAggregatesFilter<"Item"> | string | null
+  contactNumber?: Prisma.StringNullableWithAggregatesFilter<"Item"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Item"> | Date | string
 }
 
@@ -307,7 +307,7 @@ export type ItemCreateInput = {
   date: Date | string
   imageUrl?: string | null
   contactName?: string | null
-  contactEmail?: string | null
+  contactNumber?: string | null
   createdAt?: Date | string
 }
 
@@ -321,7 +321,7 @@ export type ItemUncheckedCreateInput = {
   date: Date | string
   imageUrl?: string | null
   contactName?: string | null
-  contactEmail?: string | null
+  contactNumber?: string | null
   createdAt?: Date | string
 }
 
@@ -335,7 +335,7 @@ export type ItemUpdateInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -349,7 +349,7 @@ export type ItemUncheckedUpdateInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -363,7 +363,7 @@ export type ItemCreateManyInput = {
   date: Date | string
   imageUrl?: string | null
   contactName?: string | null
-  contactEmail?: string | null
+  contactNumber?: string | null
   createdAt?: Date | string
 }
 
@@ -377,7 +377,7 @@ export type ItemUpdateManyMutationInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -391,7 +391,7 @@ export type ItemUncheckedUpdateManyInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -405,7 +405,7 @@ export type ItemCountOrderByAggregateInput = {
   date?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   contactName?: Prisma.SortOrder
-  contactEmail?: Prisma.SortOrder
+  contactNumber?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -419,7 +419,7 @@ export type ItemMaxOrderByAggregateInput = {
   date?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   contactName?: Prisma.SortOrder
-  contactEmail?: Prisma.SortOrder
+  contactNumber?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -433,7 +433,7 @@ export type ItemMinOrderByAggregateInput = {
   date?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   contactName?: Prisma.SortOrder
-  contactEmail?: Prisma.SortOrder
+  contactNumber?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -461,7 +461,7 @@ export type ItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   date?: boolean
   imageUrl?: boolean
   contactName?: boolean
-  contactEmail?: boolean
+  contactNumber?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["item"]>
 
@@ -475,7 +475,7 @@ export type ItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   date?: boolean
   imageUrl?: boolean
   contactName?: boolean
-  contactEmail?: boolean
+  contactNumber?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["item"]>
 
@@ -489,7 +489,7 @@ export type ItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   date?: boolean
   imageUrl?: boolean
   contactName?: boolean
-  contactEmail?: boolean
+  contactNumber?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["item"]>
 
@@ -503,11 +503,11 @@ export type ItemSelectScalar = {
   date?: boolean
   imageUrl?: boolean
   contactName?: boolean
-  contactEmail?: boolean
+  contactNumber?: boolean
   createdAt?: boolean
 }
 
-export type ItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "type" | "title" | "description" | "category" | "location" | "date" | "imageUrl" | "contactName" | "contactEmail" | "createdAt", ExtArgs["result"]["item"]>
+export type ItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "type" | "title" | "description" | "category" | "location" | "date" | "imageUrl" | "contactName" | "contactNumber" | "createdAt", ExtArgs["result"]["item"]>
 
 export type $ItemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Item"
@@ -522,7 +522,7 @@ export type $ItemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     date: Date
     imageUrl: string | null
     contactName: string | null
-    contactEmail: string | null
+    contactNumber: string | null
     createdAt: Date
   }, ExtArgs["result"]["item"]>
   composites: {}
@@ -956,7 +956,7 @@ export interface ItemFieldRefs {
   readonly date: Prisma.FieldRef<"Item", 'DateTime'>
   readonly imageUrl: Prisma.FieldRef<"Item", 'String'>
   readonly contactName: Prisma.FieldRef<"Item", 'String'>
-  readonly contactEmail: Prisma.FieldRef<"Item", 'String'>
+  readonly contactNumber: Prisma.FieldRef<"Item", 'String'>
   readonly createdAt: Prisma.FieldRef<"Item", 'DateTime'>
 }
     

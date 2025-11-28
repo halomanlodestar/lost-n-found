@@ -28,7 +28,7 @@ interface Item {
   date: Date;
   imageUrl: string | null;
   contactName: string | null;
-  contactEmail: string | null;
+  contactNumber: string | null;
   createdAt: Date;
 }
 

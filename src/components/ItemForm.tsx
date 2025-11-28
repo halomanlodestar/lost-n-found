@@ -70,7 +70,7 @@ const formSchema = z.object({
   }),
   imageUrl: z.string().optional().or(z.literal("")),
   contactName: z.string().optional(),
-  contactEmail: z.string().email().optional().or(z.literal("")),
+  contactNumber: z.string().optional(),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -90,7 +90,7 @@ export function ItemForm({ type }: ItemFormProps) {
       date: new Date(),
       imageUrl: "",
       contactName: "",
-      contactEmail: "",
+      contactNumber: "",
     },
   });
 
@@ -156,7 +156,7 @@ export function ItemForm({ type }: ItemFormProps) {
       date: values.date.toISOString(),
       imageUrl: values.imageUrl,
       contactName: values.contactName,
-      contactEmail: values.contactEmail,
+      contactNumber: values.contactNumber,
     });
 
     if (result.error) {
@@ -401,12 +401,16 @@ export function ItemForm({ type }: ItemFormProps) {
 
                 <FormField
                   control={form.control}
-                  name="contactEmail"
+                  name="contactNumber"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Contact Email</FormLabel>
+                      <FormLabel>Contact Number</FormLabel>
                       <FormControl>
-                        <Input type="email" {...field} />
+                        <Input
+                          type="tel"
+                          placeholder="e.g. +91 1234567890"
+                          {...field}
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>

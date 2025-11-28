@@ -19,11 +19,11 @@ export interface ItemFormData {
   date: string; // ISO string from form
   imageUrl?: string;
   contactName?: string;
-  contactEmail?: string;
+  contactNumber?: string;
 }
 
 export async function createItem(formData: ItemFormData) {
-  const { type, title, category, location, date, contactEmail } = formData;
+  const { type, title, category, location, date } = formData;
 
   // Basic Server-side Validation
   if (!title || !type || !category || !location || !date) {
@@ -40,7 +40,7 @@ export async function createItem(formData: ItemFormData) {
       date: new Date(date),
       imageUrl: formData.imageUrl,
       contactName: formData.contactName,
-      contactEmail: formData.contactEmail,
+      contactNumber: formData.contactNumber,
     };
 
     const item = await prisma.item.create({
